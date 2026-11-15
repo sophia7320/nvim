@@ -1,0 +1,8 @@
+---
+globals:
+  vim:
+    any: true
+  Snacks:
+    any: true
+  LazyVim:
+    any: true

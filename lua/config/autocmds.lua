@@ -77,7 +77,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local bufnr = event.buf
 
         --only active when server support--
-        if client:supports_method("textDocument/declaration", bufnr) then
+        if client and client:supports_method("textDocument/declaration", bufnr) then
             map.set("n", "gD", vim.lsp.buf.declaration, {
                 buffer = bufnr,
                 desc = "Lsp : jump to declaration",
@@ -89,7 +89,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
             desc = "Lsp : show the line diagnostic",
         })
 
-        if client:supports_method("textDocument/inlayHint", bufnr) then
+        if client and client:supports_method("textDocument/inlayHint", bufnr) then
             map.set("n", "<leader>th", function()
                 vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
             end, {
@@ -136,4 +136,3 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 -- if vim.g.colors_name then
 --   vim.cmd([[colorscheme ]] .. vim.g.colors_name)
 -- end
-

@@ -16,6 +16,13 @@ return {
     {
         "neovim/nvim-lspconfig",
         dependencies = { "mason-org/mason.nvim" },
+        opts = {
+            servers = {
+                -- 上游 clangd 配置声明了 c.doxygen/cpp.doxygen 这两个未注册的 filetype，
+                -- nvim 0.12 会因此报 Unknown filetype；这里只保留真实文件类型。
+                clangd = { filetypes = { "c", "cpp", "objc", "objcpp", "cuda" } },
+            },
+        },
     },
     {
         "WhoIsSethDaniel/mason-tool-installer.nvim",
@@ -25,7 +32,7 @@ return {
                 "ruff",
                 "prettierd",
                 "eslint_d",
-                "luacheck",
+                "selene",
                 "clang-format",
                 "codelldb",
             },
@@ -55,7 +62,25 @@ return {
                 python = { "ruff" },
                 javascript = { "eslint_d" },
                 typescript = { "eslint_d" },
-                lua = { "luacheck" },
+                lua = { "selene" },
+            },
+            linters = {
+                selene = {
+                    -- selene 的配置按 cwd 查找，而 nvim 的 cwd 不一定是项目根：
+                    -- 显式把「就近的 selene.toml」或本配置仓库的那份传给 --config。
+                    args = {
+                        "--display-style",
+                        "json",
+                        function()
+                            local cfg = vim.fs.find("selene.toml", {
+                                path = vim.fs.dirname(vim.api.nvim_buf_get_name(0)),
+                                upward = true,
+                            })[1]
+                            return "--config=" .. (cfg or (vim.fn.stdpath("config") .. "/selene.toml"))
+                        end,
+                        "-",
+                    },
+                },
             },
         },
     },

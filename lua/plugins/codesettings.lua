@@ -1,0 +1,7 @@
+return {
+    {
+        "mrjones2014/codesettings.nvim",
+        lazy = false,
+        opts = {},
+    },
+}

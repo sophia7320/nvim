@@ -1,0 +1,5 @@
+std = "lua51+vim"
+
+[lints]
+# lazy.nvim 的 spec 表天然是「数组 + 字典」混合结构，不是坏味道
+mixed_table = "allow"
