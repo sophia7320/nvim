@@ -13,6 +13,8 @@ vim.opt.smartcase = true
 vim.opt.hlsearch = false
 vim.opt.wrapscan = false
 
+vim.opt.spelllang = { "en", "cjk" }
+
 vim.opt.expandtab = true
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
