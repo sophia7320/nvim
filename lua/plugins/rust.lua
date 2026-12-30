@@ -41,6 +41,10 @@ return {
 
         vim.g.rustaceanvim = {
             server = {
+                -- Keep rust-analyzer independent of the project-pinned rust toolchain.
+                cmd = {
+                    vim.fn.expand("~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rust-analyzer"),
+                },
                 on_attach = function(_, bufnr)
                     local map_opts = { buffer = bufnr, silent = true }
                     vim.keymap.set("n", "K", function()

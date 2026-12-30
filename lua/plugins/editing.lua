@@ -55,4 +55,8 @@ return {
         event = "VeryLazy",
         opts = {},
     },
+    {
+        "zhimsel/vim-stay",
+        lazy = false,
+    },
 }

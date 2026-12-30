@@ -44,3 +44,20 @@ if vim.env.SSH_CONNECTION then
 end
 
 vim.opt.ttimeoutlen = 0
+
+-- Persist fold state per file for the current boot session only
+vim.opt.viewoptions = "folds"
+local boot_id = vim.trim(vim.fn.readfile("/proc/sys/kernel/random/boot_id")[1] or "")
+if boot_id ~= "" then
+    local view_root = vim.fn.stdpath("state") .. "/view"
+    local view_path = view_root .. "/" .. boot_id
+    vim.fn.mkdir(view_path, "p")
+    vim.opt.viewdir = view_path .. "//"
+
+    local uuid = "^%x%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x$"
+    for _, name in ipairs(vim.fn.readdir(view_root)) do
+        if name ~= boot_id and name:match(uuid) and vim.fn.isdirectory(view_root .. "/" .. name) == 1 then
+            vim.fn.delete(view_root .. "/" .. name, "rf")
+        end
+    end
+end

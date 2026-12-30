@@ -19,6 +19,8 @@
 | `<leader>bp` | n | `ui.lua` | 选择 buffer |
 | `<leader>bc` | n | `ui.lua` | 选择并关闭 buffer |
 | `<leader>fm` | n, x | `formatter.lua` | 格式化 buffer |
+| `<leader>aa` | n, x | `codecompanion.lua` | 开关 CodeCompanion 聊天 |
+| `ga` | x | `codecompanion.lua` | 将选中内容加入当前聊天 |
 
 ## DAP 调试（`dap.lua`）
 
