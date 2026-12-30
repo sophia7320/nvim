@@ -2,57 +2,6 @@ local function augroup(name)
     return vim.api.nvim_create_augroup("my_" .. name, { clear = true })
 end
 
----yank highlight----------
-vim.api.nvim_create_autocmd("TextYankPost", {
-    group = augroup("hightlight_light"),
-    desc = "highlight when yank briefly",
-
-    callback = function()
-        vim.highlight.on_yank({ higroup = "IncSearch", timeout = 150 })
-    end,
-})
-
--- check whether the file has modified in other place --
-vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
-    group = augroup("checktime"),
-    desc = "check whether the file has modified",
-
-    callback = function()
-        if vim.o.buftype ~= "nofile" then
-            vim.cmd("checktime")
-        end
-    end,
-})
-
---auto windows size-----
-vim.api.nvim_create_autocmd("VimResized", {
-    group = augroup("resize_splits"),
-    desc = "auto resize the windows",
-
-    callback = function()
-        local current_tab = vim.fn.tabpagenr()
-        vim.cmd("tabdo wincmd =")
-        vim.cmd("tabnext " .. current_tab)
-    end,
-})
-
---automaticly create the directory when the parent directory isn't exit when saving file ----
-vim.api.nvim_create_autocmd({ "BufWritePre" }, {
-    group = augroup("auto_create_dir"),
-    desc = "automaticly create dir when save file",
-
-    callback = function(event)
-        if event.match:match("^%w%w+:[\\/][\\/]") then
-            return
-        end
-        local file = vim.uv.fs_realpath(event.match) or event.match
-        local dir = vim.fn.fnamemodify(file, ":p:h")
-        if vim.fn.isdirectory(dir) == 0 then
-            vim.fn.mkdir(dir, "p")
-        end
-    end,
-})
-
 --built-in terminal setting
 vim.api.nvim_create_autocmd("TermOpen", {
     group = augroup("terminal"),
@@ -132,7 +81,10 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     end,
 })
 
--- 立即手動觸發一次色彩更新，讓目前開啟的終端會話馬上生效
--- if vim.g.colors_name then
---   vim.cmd([[colorscheme ]] .. vim.g.colors_name)
--- end
+vim.api.nvim_create_autocmd("FileType", {
+    group = augroup("no_spell"),
+    pattern = "*",
+    callback = function()
+        vim.opt_local.spell = false
+    end,
+})

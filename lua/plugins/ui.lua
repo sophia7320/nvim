@@ -2,10 +2,6 @@ return {
     {
         "akinsho/bufferline.nvim",
         lazy = false,
-        dependencies = {
-            "nvim-tree/nvim-web-devicons",
-        },
-        opts = {},
         keys = {
             { "<leader>bh", ":BufferLineCyclePrev<CR>", silent = true, desc = "Previous Buffer" },
             { "<leader>bl", ":BufferLineCycleNext<CR>", silent = true, desc = "Next Buffer" },
@@ -50,9 +46,9 @@ return {
                 vim.api.nvim_set_hl(0, "IblLavender", { fg = "#B4BEFE" })
             end)
             require("ibl").setup({
-                indent = { char = "▎", highlight = highlight },
+                indent = { highlight = highlight },
                 scope = { enabled = false },
-                exclude = { filetypes = { "dashboard", "alpha", "help", "lazy" } },
+                exclude = { filetypes = { "dashboard", "alpha", "lazy" } },
             })
         end,
     },

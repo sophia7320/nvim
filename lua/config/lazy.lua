@@ -14,8 +14,6 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-    spec = {
-        { "LazyVim/LazyVim", import = "lazyvim.plugins" },
-        { import = "plugins" },
-    },
+    { "LazyVim/LazyVim", import = "lazyvim.plugins" },
+    { import = "plugins" },
 })

@@ -3,27 +3,13 @@ return {
         "nvim-treesitter/nvim-treesitter",
         opts = {
             ensure_installed = {
-                "lua",
-                "vim",
-                "vimdoc",
-                "query",
-                "python",
-                "cpp",
-                "c",
                 "rust",
                 "java",
-                "markdown",
-                "markdown_inline",
-                "bash",
-                "regex",
-                "diff",
             },
         },
     },
     {
         "nvim-treesitter/nvim-treesitter-textobjects",
-
-        branch = "main",
 
         dependencies = {
             "nvim-treesitter/nvim-treesitter",
@@ -44,16 +30,6 @@ return {
                         ["@function.outer"] = "V",
                         ["@parameter.outer"] = "v",
                     },
-
-                    include_surrounding_whitespace = false,
-                },
-
-                move = {
-                    set_jumps = true,
-                },
-
-                swap = {
-                    enable = true,
                 },
             })
 
@@ -106,13 +82,7 @@ return {
         dependencies = { "nvim-treesitter/nvim-treesitter" },
 
         opts = {
-            enable = true,
-
             max_lines = 3,
-
-            trim_scope = "outer",
-
-            mode = "cursor",
         },
     },
 }

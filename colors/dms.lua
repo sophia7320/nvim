@@ -9,12 +9,12 @@ if not present or not base46._DMS_SUPPORT then
 end
 
 local config_home = vim.env.XDG_CONFIG_HOME
-if config_home == nil or #config_home == 0 then
+if not config_home or config_home == "" then
 	config_home = vim.fs.joinpath(vim.env.HOME, ".config")
 end
 local settings_file_path = vim.fs.joinpath(config_home, "dms", "settings.json")
 local settings_file = io.open(settings_file_path, "r")
-if settings_file == nil then
+if not settings_file then
 	vim.notify(
 		"cannnot read dms settings file at '" .. settings_file_path .. "'",
 		vim.log.levels.ERROR,
@@ -25,23 +25,11 @@ end
 local settings = vim.json.decode(settings_file:read("*a"))
 settings_file:close()
 
-local function deepGet(t, k)
-	for _, s in ipairs(k) do
-		if type(t) ~= "table" then
-			return
-		end
-		t = t[s]
-	end
-	return t
-end
-
-local mode = vim.system({ "dms", "ipc", "call", "theme", "getMode" }, { text = true }):wait().stdout
-if mode ~= nil then
-	if mode:match("light") then
-		vim.o.background = "light"
-	elseif mode:match("dark") then
-		vim.o.background = "dark"
-	end
+local mode = vim.system({ "dms", "ipc", "call", "theme", "getMode" }, { text = true }):wait().stdout or ""
+if mode:match("light") then
+	vim.o.background = "light"
+elseif mode:match("dark") then
+	vim.o.background = "dark"
 end
 
 if settings.terminalsAlwaysDark then
@@ -49,19 +37,20 @@ if settings.terminalsAlwaysDark then
 end
 
 local current_file_path = debug.getinfo(1, "S").source:sub(2)
-local theme_base = deepGet(settings, { "matugenTemplateNeovimSettings", vim.o.background, "baseTheme" })
+local theme_base = vim.tbl_get(settings, "matugenTemplateNeovimSettings", vim.o.background, "baseTheme")
 	or ("github_" .. vim.o.background)
-local harmony = deepGet(settings, { "matugenTemplateNeovimSettings", vim.o.background, "harmony" }) or 0.5
+local harmony = vim.tbl_get(settings, "matugenTemplateNeovimSettings", vim.o.background, "harmony") or 0.5
 local theme_name = "dms"
 
 if not _G._matugen_theme_watcher then
-	local uv = vim.uv or vim.loop
-	_G._matugen_theme_watcher = { uv.new_fs_event(), uv.new_fs_event(), reload_timer = uv.new_timer() }
+	local uv = vim.uv
+	local watcher = { uv.new_fs_event(), uv.new_fs_event(), reload_timer = uv.new_timer() }
+	_G._matugen_theme_watcher = watcher
 
 	local debounce_time = 100 -- ms
 	local function handler()
-		_G._matugen_theme_watcher.reload_timer:stop()
-		_G._matugen_theme_watcher.reload_timer:start(
+		watcher.reload_timer:stop()
+		watcher.reload_timer:start(
 			debounce_time,
 			0,
 			vim.schedule_wrap(function()
@@ -73,18 +62,19 @@ if not _G._matugen_theme_watcher then
 				-- NOTE: contrary to what the documentation says, uv fs events usually do not manage to react to more than one edit.
 				-- I understand that this is not intended: some edit processes in a typical system (e.g. the one neovim uses with
 				-- multiple renames and changes) make things hard to follow for libuv. Therefore, a restart is the best option.
-				_G._matugen_theme_watcher[1]:stop()
-				_G._matugen_theme_watcher[2]:stop()
-				_G._matugen_theme_watcher[1]:start(current_file_path, {}, handler)
-				_G._matugen_theme_watcher[2]:start(settings_file_path, {}, handler)
+				watcher[1]:stop()
+				watcher[2]:stop()
+				watcher[1]:start(current_file_path, {}, handler)
+				watcher[2]:start(settings_file_path, {}, handler)
 			end)
 		)
 	end
-	_G._matugen_theme_watcher[1]:start(current_file_path, {}, handler)
-	_G._matugen_theme_watcher[2]:start(settings_file_path, {}, handler)
+	watcher[1]:start(current_file_path, {}, handler)
+	watcher[2]:start(settings_file_path, {}, handler)
 end
 
-if not base46.theme_tables[theme_name] or base46.theme_tables[theme_name].type ~= vim.o.background then
+local theme = base46.theme_tables[theme_name]
+if not theme or theme.type ~= vim.o.background then
 	local builtin = vim.deepcopy(assert(base46.get_builtin_theme(theme_base)))
 	local harmonized = base46.theme_harmonize(builtin, "#d0bcff", harmony)
 	if settings.matugenTemplateNeovimSetBackground ~= false then

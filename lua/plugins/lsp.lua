@@ -15,7 +15,6 @@ return {
     },
     {
         "neovim/nvim-lspconfig",
-        dependencies = { "mason-org/mason.nvim" },
         opts = {
             servers = {
                 -- 上游 clangd 配置声明了 c.doxygen/cpp.doxygen 这两个未注册的 filetype，
@@ -28,13 +27,11 @@ return {
         "WhoIsSethDaniel/mason-tool-installer.nvim",
         opts = {
             ensure_installed = {
-                "stylua",
                 "ruff",
                 "prettierd",
                 "eslint_d",
                 "selene",
                 "clang-format",
-                "codelldb",
             },
         },
     },
@@ -46,12 +43,9 @@ return {
         },
         opts = {
             ensure_installed = {
-                "lua_ls",
                 "ts_ls",
                 "pyright",
-                "clangd",
             },
-            automatic_enable = true,
         },
     },
     {

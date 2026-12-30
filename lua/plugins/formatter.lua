@@ -2,7 +2,6 @@ return {
     {
         "stevearc/conform.nvim",
         event = "BufWritePre",
-        cmd = "ConformInfo",
 
         build = function()
             if vim.fn.executable("astyle") == 0 then
@@ -18,7 +17,6 @@ return {
                 function()
                     require("conform").format({
                         async = true,
-                        lsp_format = "fallback",
                     })
                 end,
                 desc = "[F]ormat buffer",
@@ -33,7 +31,6 @@ return {
             },
 
             formatters_by_ft = {
-                lua = { "stylua" },
                 python = { "ruff_format" },
                 javascript = { "prettierd", "prettier", stop_after_first = true },
                 typescript = { "prettierd", "prettier", stop_after_first = true },

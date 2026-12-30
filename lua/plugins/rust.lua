@@ -20,7 +20,6 @@ end
 return {
     "mrcjkb/rustaceanvim",
     version = "^9",
-    lazy = false,
     init = function()
         -- 把项目本地的 .vscode/settings.json / codesettings.json 合并进 rust-analyzer 的配置。
         -- 只能放在 before_init 里：rustaceanvim 的 server.settings 会被 init 参数覆盖。
@@ -65,7 +64,6 @@ return {
                     },
                 },
             },
-            dap = {},
         }
     end,
 }

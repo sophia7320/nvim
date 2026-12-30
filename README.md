@@ -47,7 +47,6 @@ nvim
 │       ├── ui.lua            # bufferline / indent / colorizer
 │       ├── editing.lua       # mini.nvim / neo-tree / vim-stay
 │       ├── theme.lua         # catppuccin
-│       ├── cmake.lua         # cmake-tools
 │       ├── codesettings.lua  # LSP 设置编辑
 │       ├── venv-selector.lua # Python 虚拟环境
 │       ├── yazi.lua          # 文件管理器

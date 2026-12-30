@@ -3,12 +3,6 @@ return {
         "nvim-neo-tree/neo-tree.nvim",
         branch = "v3.x",
 
-        dependencies = {
-            "nvim-lua/plenary.nvim",
-            "nvim-tree/nvim-web-devicons",
-            "MunifTanjim/nui.nvim",
-        },
-
         keys = {
             { "<leader>e", "<cmd>Neotree toggle<CR>", desc = "file explorer" },
             { "<leader>E", "<cmd>Neotree reveal<CR>", desc = "pick current file" },
@@ -16,7 +10,6 @@ return {
     },
     {
         "folke/which-key.nvim",
-        event = "VeryLazy",
 
         opts = {
             preset = "modern",
@@ -39,10 +32,10 @@ return {
 
         config = function()
             require("mini.pairs").setup({
-                modes = { insert = true, command = true, terminal = true },
+                modes = { command = true, terminal = true },
             })
 
-            require("mini.ai").setup({})
+            require("mini.ai").setup()
         end,
     },
     {
